@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>晨光同行 - 聖誕愛心陪伴活動</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #f0f9f8 0%, #fff5e6 50%, #ffe8e8 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* ===== 頁頭 ===== */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            color: #2d7a77;
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .header .tagline {
+            font-size: 18px;
+            color: #7dd4d0;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .header p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* ===== Banner 區域 ===== */
+        .banner-section {
+            width: 100%;
+            margin-bottom: 40px;
+        }
+
+        .banner {
+            width: 100%;
+            background: linear-gradient(135deg, #f0f9f8 0%, #fff5e6 50%, #ffe8e8 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            border: 3px solid #7dd4d0;
+            animation: slideInUp 0.8s ease-out 0.2s both;
+        }
+
+        .banner-left {
+            flex: 1;
+            height: 100%;
+            background: linear-gradient(120deg, #7dd4d0 0%, #6bc5c0 50%, #5ab5b0 100%);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+        }
+
+        .banner-left::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .banner-left::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .banner-left-text {
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .banner-left-title {
+            font-size: 40px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .banner-left-subtitle {
+            font-size: 16px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .heart {
+            display: inline-block;
+            animation: heartbeat 1.2s ease-in-out infinite;
+            margin: 0 4px;
+        }
+
+        .banner-right {
+            flex: 1;
+            height: 100%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            position: relative;
+            z-index: 2;
+            min-height: 400px;
+        }
+
+        .banner-title {
+            font-size: 42px;
+            font-weight: 900;
+            color: #2d7a77;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .highlight {
+            color: #ff9a56;
+        }
+
+        .banner-subtitle {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .banner-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 10px;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffb347 0%, #ff9a56 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .info-text {
+            font-size: 13px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .info-text strong {
+            color: #2d7a77;
+            display: block;
+            font-size: 14px;
+            margin-bottom: 2px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff9a56 0%, #ff7f3f 100%);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(255, 154, 86, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 154, 86, 0.4);
+        }
+
+        /* ===== 活動資訊卡 ===== */
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+            animation: slideInUp 0.8s ease-out 0.3s both;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #7dd4d0;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            color: #2d7a77;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        /* ===== 活動簡介 ===== */
+        .intro-section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            animation: slideInUp 0.8s ease-out 0.4s both;
+            border-top: 5px solid #7dd4d0;
+        }
+
+        .intro-section h2 {
+            font-size: 28px;
+            color: #2d7a77;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .intro-section .intro-text {
+            font-size: 16px;
+            color: #555;
+            line-height: 2;
+            margin-bottom: 20px;
+            font-style: italic;
+            border-left: 4px solid #ff9a56;
+            padding-left: 20px;
+            background: #fff9f5;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .intro-section .activity-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .detail-item {
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #ff9a56;
+        }
+
+        .detail-item strong {
+            color: #2d7a77;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .detail-item p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* ===== 提醒區 ===== */
+        .reminder-section {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe8e8 100%);
+            padding: 30px;
+            border-radius: 12px;
+            border: 2px solid #ffcc99;
+            margin-bottom: 40px;
+            animation: slideInUp 0.8s ease-out 0.5s both;
+        }
+
+        .reminder-section h3 {
+            font-size: 18px;
+            color: #ff7f3f;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .reminder-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .reminder-section li {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .reminder-section li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #7dd4d0;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* ===== 報名區 ===== */
+        .form-section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 40px;
+            animation: slideInUp 0.8s ease-out 0.6s both;
+        }
+
+        .form-section h2 {
+            font-size: 28px;
+            color: #2d7a77;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .form-section .highlight-box {
+            background: #f0f9f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #7dd4d0;
+            margin-bottom: 25px;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        iframe {
+            width: 100%;
+            min-height: 800px;
+            border: none;
+            border-radius: 8px;
+        }
+
+        /* ===== 頁腳 ===== */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #999;
+            font-size: 14px;
+            animation: slideInUp 0.8s ease-out 0.7s both;
+        }
+
+        /* ===== 動畫 ===== */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(30px);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* ===== 響應式 ===== */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .header .tagline {
+                font-size: 16px;
+            }
+
+            .banner {
+                flex-direction: column;
+            }
+
+            .banner-left,
+            .banner-right {
+                min-height: auto;
+                padding: 20px;
+            }
+
+            .banner-title {
+                font-size: 28px;
+            }
+
+            .banner-info {
+                grid-template-columns: 1fr;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-section,
+            .form-section,
+            .reminder-section {
+                padding: 20px;
+            }
+
+            .intro-section h2,
+            .form-section h2 {
+                font-size: 22px;
+            }
+
+            .activity-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 頁頭 -->
+        <div class="header">
+            <h1>🌅 晨光同行</h1>
+            <div class="tagline">🎄 聖誕愛心陪伴活動 🎄</div>
+            <p>陪伴慢飛天使走過溫暖的早晨<br>
+            用愛心陪伴，用耐心傾聽</p>
+        </div>
+
+        <!-- Banner 區域 -->
+        <div class="banner-section">
+            <div class="banner">
+                <div class="banner-left">
+                    <div class="banner-left-text">
+                        <div class="banner-left-title">晨光同行</div>
+                        <div class="banner-left-subtitle">
+                            陪伴慢飛天使<span class="heart">💚</span><br>
+                            走一段溫暖的早晨
+                        </div>
+                    </div>
+                </div>
+
+                <div class="banner-right">
+                    <div class="banner-title">
+                        做個<span class="highlight">溫暖的陪伴者</span>
+                    </div>
+                    
+                    <p class="banner-subtitle">
+                        為發展遲緩的孩子帶去溫暖<br>
+                        在聖誕節，讓我們一起走進晨光
+                    </p>
+
+                    <div class="banner-info">
+                        <div class="info-item">
+                            <div class="info-icon">📅</div>
+                            <div class="info-text">
+                                <strong>12月23日（二）</strong>
+                                09:00–11:00
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-icon">📍</div>
+                            <div class="info-text">
+                                <strong>晨光發展中心</strong>
+                                共 2 小時
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#form-section" class="cta-button">立即報名 ↓</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 活動資訊卡 -->
+        <div class="info-cards">
+            <div class="card">
+                <div class="card-icon">🎯</div>
+                <h3>活動內容</h3>
+                <p>陪伴孩子互動與遊戲，分享早餐點心，感受聖誕節的溫暖與祝福。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">💚</div>
+                <h3>參加條件</h3>
+                <p>無需特殊經驗，只要有一顆溫柔的心，就能陪伴孩子。</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏥</div>
+                <h3>主辦單位</h3>
+                <p>嘉義基督教醫院 急診科室<br>聯絡：請洽急診辦公室（分機1986）</p>
+            </div>
+        </div>
+
+        <!-- 活動簡介 -->
+        <div class="intro-section">
+            <h2>✨ 活動簡介</h2>
+            
+            <div class="intro-text">
+                下週二早上前往「晨光發展中心」陪伴孩子互動與遊戲，並分享小點心。
+                <br><br>
+                在即將來臨的聖誕節，讓我們一起走進晨光，這不只是一次探訪，而是一次將愛化為行動的回應。讓這些慢飛天使在平凡的早晨中，感受到來自上帝的祝福與人的溫暖。
+            </div>
+
+            <div class="activity-details">
+                <div class="detail-item">
+                    <strong>📅 日期</strong>
+                    <p>2025年12月23日（星期二）</p>
+                </div>
+                <div class="detail-item">
+                    <strong>🕐 時間</strong>
+                    <p>09:00–11:00（共 2 小時）</p>
+                </div>
+                <div class="detail-item">
+                    <strong>📍 地點</strong>
+                    <p>晨光發展中心</p>
+                </div>
+                <div class="detail-item">
+                    <strong>📞 聯絡</strong>
+                    <p>急診辦公室（分機1986）</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 提醒區 -->
+        <div class="reminder-section">
+            <h3>📋 活動提醒</h3>
+            <ul>
+                <li>本活動以陪伴為主，無需特殊經驗</li>
+                <li>請穿著舒適服裝並尊重中心規範</li>
+                <li>本活動提供早餐</li>
+                <li>帶著溫柔的心和準備好的笑容前來</li>
+                <li>這是一次將愛化為行動的機會</li>
+            </ul>
+        </div>
+
+        <!-- 報名區 -->
+        <div class="form-section" id="form-section">
+            <h2>📝 活動報名</h2>
+            
+            <div class="highlight-box">
+                🌟 <strong>我們關懷的「慢飛天使」</strong><br>
+                這些孩子在發展上比同齡孩子慢半拍，他們需要更多的耐心和愛心。只要你有溫柔的心，就能成為他們清晨的小太陽。
+                <br><br>
+                <strong>邀請你一起：</strong>陪伴、傾聽、鼓勵、給予微笑
+            </div>
+            
+            <div style="background: #f9f9f9; padding: 20px; border-radius: 8px; text-align: center; margin-bottom: 30px; font-size: 14px; color: #666;">
+                <p>請填寫以下資訊，我們會在確認後與你聯繫。</p>
+            </div>
+
+            <div class="form-container">
+                <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdUoTuZ1mYbvBw7GbE8/viewform?embedded=true" 
+                        title="晨光同行活動報名表">
+                    載入中，請稍候...
+                </iframe>
+            </div>
+        </div>
+
+        <!-- 頁腳 -->
+        <div class="footer">
+            <p>💚 感謝你的參與　嘉義基督教醫院敬邀</p>
+        </div>
+    </div>
+</body>
+</html>
